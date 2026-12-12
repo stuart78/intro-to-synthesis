@@ -1,131 +1,130 @@
 # Intro to Synthesis with VCV Rack
 
-**Audience:** Complete beginners, no prior synthesis knowledge assumed
-**Software:** VCV Rack 2 (free, open-source)
+**Audience:** Complete beginners, with no prior synthesis knowledge assumed
+**Software:** VCV Rack 2 (the standard version is free and open source)
 
-**Core framework:** every sound a synthesizer makes comes down to three questions. What does it sound like (timbre), what note is it (pitch), and when does it happen (rhythm). The workshop is organized around those three.
+**Framework:** the workshop sorts the parts of a synthesizer by three questions about a sound. What does it sound like (timbre), what note is it (pitch), and when does it happen (rhythm)?
 
 ### Running time
 
-The full material is about 2h40 and does not fit a two-hour slot. Two ways to run it:
+The full material takes about 2 hours 45 minutes, which is longer than a two-hour slot. There are two ways to run it:
 
 | | One session (2 hr) | Two sessions |
 |---|---|---|
-| Slides 1-16 | 35 min | 35 min, session one |
+| Slides 1-17 | 38 min | 38 min, session one |
 | Exercises 1 and 2 | 50 min | 50 min, session one |
-| Exercises 3 and 4 | cut, or 15 min if the room is fast | 35 min, session two |
+| Exercises 3 and 4 | cut, or 15 min if there is time | 35 min, session two |
 | Breaking the paradigm | 25 min, shortened | 30 min, session two |
 | Wrap-up | 5 min | 5 min each |
 
-In the single session, Exercise 3 is the one to cut. The utility modules matter, but they matter most to someone who already has a case, and that conversation can happen afterward. Do not cut Part 3 to save Exercise 3. Part 3 is what most people came for.
+In a single session, cut Exercise 3. Its utility modules are most useful to people who already own a modular case, and you can cover them in conversation afterward. Keep Part 3, because re-patching the voice is what separates this workshop from a tour of a fixed synthesizer.
 
 ---
 
 ## Slide Inventory
 
-Slides are 1-indexed here and in the on-screen navigator, 0-indexed in the HTML (`data-slide`).
+Slides are 1-indexed here and in the on-screen navigator, and 0-indexed in the HTML (`data-slide`).
 
 | Slide | Code | Section marker | Title | Interactive |
 |-------|------|----------------|-------|-------------|
-| 1 | 0 | - | Intro to Synthesis | Playable mini synth, two oscs into a filter, live scope |
-| 2 | 1 | Part 1 · Overview | Three Questions | - |
+| 1 | 0 | none | Intro to Synthesis | Playable mini synth, two oscillators into a filter, live scope |
+| 2 | 1 | Part 1 · Overview | Three Questions | none |
 | 3 | 2 | Part 1 · Foundations | Voltage Basics | Canvas: amplitude / time / shape |
-| 4 | 3 | Part 1 · Key Insight | CV = Audio | Canvas: audio-rate vs control-rate |
+| 4 | 3 | Part 1 · Key Insight | CV = Audio | Canvas: audio rate and control rate |
 | 5 | 4 | Part 1 · Timbre | Four Waveforms | Waveform selector + audio |
 | 6 | 5 | Part 1 · Timbre · Pitch | Fundamentals & Overtones | Overtone + rolloff sliders, fundamental picker, odd filter, invert, hover readout + audio |
 | 7 | 6 | Part 1 · Timbre | The Filter | Cutoff, resonance, type, slope + audio |
-| 8 | 7 | Part 1 · Pitch | Pitch & Frequency | Piano keyboard, freq slider, waveform picker + audio |
+| 8 | 7 | Part 1 · Pitch | Pitch & Frequency | Piano keyboard, frequency slider, waveform picker + audio |
 | 9 | 8 | Part 1 · Pitch | Noise | White/pink/brown + filter + audio |
 | 10 | 9 | Part 1 · Pitch | 1 Volt per Octave | Canvas: voltage-to-note ladder, base note slider |
 | 11 | 10 | Part 1 · Pitch | Controlling Pitch | Keyboard, sequencer, S&H with quantize, on a shared clock + audio |
-| 12 | 11 | Part 1 · Rhythm | Gates & Triggers | Hold-gate and trigger buttons + audio |
-| 13 | 12 | Part 1 · Rhythm | Envelopes | ADSR sliders, A/D mode, loop + audio |
-| 14 | 13 | Part 1 · Dynamics | The VCA | Level slider, manual/envelope mode + audio |
-| 15 | 14 | Part 1 · Modulation | The LFO | Rate, depth, shape, target + audio |
-| 16 | 15 | Part 1 · Modulation | Envelope as Modulation | Attack/decay, target picker + audio |
-| 17 | 16 | Part 2 · Signal Path | Building the Classic Voice | Minimoog photo |
-| 18 | 17 | Part 2 · Build | Build the Voice | Seven step builder, canvas + audio |
-| 19 | 18 | After Today | Next Steps | - |
+| 12 | 11 | Part 1 · Rhythm | Clocks | Tempo slider, ×1/÷2/÷3/÷4 output buttons + audio |
+| 13 | 12 | Part 1 · Rhythm | Gates & Triggers | Hold-gate and trigger buttons + audio |
+| 14 | 13 | Part 1 · Rhythm | Envelopes | ADSR sliders, A/D mode, loop + audio |
+| 15 | 14 | Part 1 · Dynamics | The VCA | Level slider, manual/envelope mode + audio |
+| 16 | 15 | Part 1 · Modulation | The LFO | Rate, depth, shape, target + audio |
+| 17 | 16 | Part 1 · Modulation | Envelope as Modulation | Attack/decay, target picker + audio |
+| 18 | 17 | Part 2 · Signal Path | Building the Classic Voice | Minimoog photo |
+| 19 | 18 | Part 2 · Build | Build the Voice | Seven-step builder, canvas + audio |
+| 20 | 19 | After Today | Next Steps | none |
 
-The deck names no software. It is about blocks, not about any one rack, so it can be run in front of hardware or any synth. Tool specifics live in this outline's hands-on sections, in the talk track, and in the patch files.
+The slides describe blocks such as "oscillator" and "filter" rather than particular modules, so you can present them with hardware or with any other synthesizer. Instructions for specific modules are in this outline's hands-on sections, the talk track and the patch files.
 
-**Do not present over Bluetooth.** Bluetooth output runs 150 to 300 milliseconds behind, which on the sequencer slide is a whole step at the default clock: the playhead will look like it is running ahead of the notes, and every demo where a picture is supposed to line up with a sound will read as broken. The deck compensates by whatever latency the browser reports, but Safari does not report it, so the only reliable fix is a wired output. Worth checking before the room fills up.
+**Use a wired audio output.** Bluetooth runs 150 to 300 milliseconds behind. On the sequencer slide that is up to a whole step, so the playhead looks ahead of the notes. The deck corrects for the latency the browser reports, but Safari does not report it. Check the output before people arrive.
 
-Each slide has its own URL. The hash carries the slide number as shown in the counter, so slide 6 is `intro-to-synthesis-slides.html#slide-6`. Refreshing keeps your place, which matters because the audio demos occasionally need a reload, and you can jump straight to a slide from a bookmark rather than arrowing there in front of the room.
+Each slide has its own URL. The hash carries the slide number shown in the counter, so slide 6 is `intro-to-synthesis-slides.html#slide-6`. Refreshing the page keeps your place, and you can bookmark or link to a slide.
 
 ---
 
-## Slide 1 - Title
+## Slide 1: Title
 
-Not a static title card, and it carries the definition too. There is one line of text: a synthesizer makes musical sound electronically, and subtractive synthesis starts with too many harmonics and takes some away, which is why the patch on screen starts bright.
+The title slide has the definition of subtractive synthesis and a working mini synth. The definition says that a synthesizer makes musical sound electronically, and that subtractive synthesis starts with a waveform that has many harmonics and filters some of them out.
 
-The right hand side is a working mini synth: two oscillators with independent waveform selection, a detune control, an equal power crossfader between them, a lowpass filter with cutoff and resonance, and a live oscilloscope on the output showing three cycles at 110 Hz.
+The mini synth has two oscillators with independent waveforms, a detune control, an equal-power crossfader between them, and a lowpass filter with cutoff and resonance. A live oscilloscope on the output shows three cycles at 110 Hz.
 
-Say the definition over the top of the running patch rather than on a slide of its own. Close the cutoff and harmonics leave, and nothing downstream brings them back. That is why subtractive patches start with a sawtooth.
+Give the definition while the patch is running. Close the cutoff to show the filter removing harmonics, then open it again.
 
-Put it on the screen and leave it running while people arrive. It answers "what are we doing today" without a word, and anyone who wanders up to the laptop can play with it.
+Leave the slide running while people arrive, so they can try the controls on the laptop.
 
-The scope is a real one, reading the actual output through an analyser and triggering on a rising zero crossing so the trace stands still. Two things worth pointing at if someone asks:
+The scope reads the actual output through an analyser and triggers on a rising zero crossing, which keeps the trace still. If someone asks about it, show one of these:
 
-- Push resonance past about 12 with a low cutoff and the filter's own ringing appears on top of the waveform. That is the filter oscillating, visible before anyone has heard the word "resonance."
-- Set both oscillators to the same waveform and pull detune up from zero. The trace stops repeating identically every cycle. That is beating, and it is why detuned oscillators sound thick.
+- Push the resonance past about 12 with a low cutoff. The filter's ringing appears as a ripple on top of the waveform.
+- Set both oscillators to the same waveform and raise the detune from zero. The trace stops repeating identically every cycle. This is beating, and it is why detuned oscillators sound thick.
 
-Nothing here needs explaining during the workshop. Every control is covered properly later: waveforms on slide 5, the filter on slide 7, and the same two oscillator arrangement returns in the builder on slide 18.
+Later slides explain these controls. Waveforms are on slide 5, the filter is on slide 7, and slide 19 builds a complete voice.
 
 ---
 
 # Part 1: Foundations
 
-Learn the vocabulary before touching a patch cable: voltage, waveforms, and the three questions.
+This part covers voltage, waveforms and the three questions before anyone patches a cable.
 
-## Slide 2 - Three Questions
+## Slide 2: Three Questions
 
-Three columns, each mapped to the modules that answer it.
+The slide has three columns, each listing the modules that answer one question.
 
 - Timbre (orange), what does it sound like: VCF, envelope, LFO
 - Pitch (blue), what note: VCO, sequencer, keyboard
 - Rhythm (green), when does it happen: clock, sequencer, gate
 
-The color coding set here is used consistently for the rest of the deck.
+## Slide 3: Voltage Basics
 
-## Slide 3 - Voltage Basics
+The workshop describes every signal by three properties.
 
-Every signal in a modular synth is described by three properties.
+- **Amplitude** (green) is how big the signal is, measured in volts and usually quoted peak to peak.
+- **Time / frequency** (blue) is how fast it repeats. 1 Hz is one cycle per second.
+- **Waveshape** (orange) is how the voltage moves within each cycle. The shape sets the harmonic content.
 
-- **Amplitude** (green), how big the signal is. Measured in volts, usually quoted peak-to-peak.
-- **Time / frequency** (blue), how fast it repeats. 1 Hz is one cycle per second.
-- **Waveshape** (orange), what the voltage change looks like over time. Shape determines harmonic content.
+In Eurorack, audio and bipolar CV are usually around ±5V. Envelopes and gates are usually unipolar, from 0 to 8V or 0 to 10V. These are conventions, and modules vary.
 
-Rough voltage conventions in Eurorack: audio and bipolar CV sit around ±5V, while envelopes and gates are usually unipolar, 0 to 8V or 0 to 10V. Nothing is enforced, these are conventions.
+## Slide 4: CV = Audio
 
-## Slide 4 - CV = Audio
+An audio signal and a control signal are both voltages that change over time, with no electrical difference between them. They differ in speed and in what they are used for. Audio runs from roughly 20 Hz to 20 kHz, and control signals usually run from about 0.1 Hz to 30 Hz.
 
-There is no electrical difference between an audio signal and a control signal. Both are voltage changing over time. What separates them is speed and intent: audio runs roughly 20 Hz to 20 kHz, control signals from 0.1 Hz up to about 30 Hz.
+The hands-on section in Part 3 depends on this, because it patches audio into control inputs and control signals into audio paths.
 
-This is the idea the rest of the workshop leans on. Anything can control anything.
+## Slide 5: Four Waveforms
 
-## Slide 5 - Four Waveforms
+All four waveforms play the same fundamental with different harmonics.
 
-Same fundamental, four different harmonic recipes.
+- **Sine** has the fundamental and no overtones.
+- **Sawtooth** has every harmonic, with amplitude falling as 1/n. It sounds bright and buzzy.
+- **Square** has odd harmonics only, falling as 1/n. It sounds hollow.
+- **Triangle** has odd harmonics only, falling as 1/n². It sounds much softer than a square.
 
-- **Sine** - the fundamental alone, no overtones
-- **Sawtooth** - every harmonic, amplitude falling as 1/n. Bright and buzzy
-- **Square** - odd harmonics only, falling as 1/n. Hollow and woody
-- **Triangle** - odd harmonics only, falling as 1/n². Much softer than square
+The "All" button overlays the four so you can compare the shapes.
 
-An "All" button overlays the four so the shapes can be compared directly.
+## Slide 6: Fundamentals & Overtones
 
-## Slide 6 - Fundamentals & Overtones
+This slide shows why those four waveforms sound different, with the time domain on the left and the spectrum on the right. The text at the top defines the fundamental and the overtones.
 
-The slide that explains *why* those four sound different. Time domain on the left, spectrum on the right, and the definition stated at the top: a pitched sound is never one frequency, the lowest is the fundamental, and every quieter tone above it is an overtone at a whole-number multiple.
+The overtone slider runs from 0 to 24 and adds harmonics one at a time, so a sine gradually becomes a sawtooth. The fundamental buttons (A1, A2, C3, E3, A3, A4) show that this works at any pitch. The include buttons switch between all harmonics and odd harmonics only.
 
-The overtone slider runs 0 to 24, adding harmonics one at a time so a sine visibly grows into a sawtooth. Fundamental buttons (A1, A2, C3, E3, A3, A4) show the relationship holds at any pitch. The include filter switches between all and odd only.
+**Invert** flips the waveform vertically, so a falling sawtooth becomes a rising ramp. The spectrum and the sound stay the same, which is why a saw and a ramp sound alike.
 
-**Invert** flips the waveform vertically. A falling sawtooth becomes a rising ramp, and the slide says so. Use it for the point it makes by omission: the spectrum does not move, and neither does the sound. Saw and ramp are the same recipe, which is why no synth panel has ever needed both.
+**The rolloff slider** sets how fast the overtones get quieter as they go up, from flat through 1/n to 1/n³. It prepares people for the filter slide, where a lowpass lowers the high harmonics after the oscillator.
 
-**The rolloff slider** sets how fast the overtones get quieter as they climb, from flat through 1/n out to 1/n³. It is the setup for the filter, two slides later: rolloff is brightness, and a lowpass is a way to change it after the fact rather than at the source.
-
-Three settings are the three classic waveforms, and the slide names them when you land on one:
+Three settings match classic waveforms, and the slide names each one:
 
 | Include | Rolloff | Waveform |
 |---|---|---|
@@ -133,157 +132,171 @@ Three settings are the three classic waveforms, and the slide names them when yo
 | Odd only | 1/n | Square |
 | Odd only | 1/n² | Triangle |
 
-Do them in that order. Square to triangle is one slider move, nothing else changes, and the sound goes from hollow to soft while the spectrum collapses toward the fundamental. It makes the case for the filter before the filter exists.
+Show them in that order. Going from square to triangle moves only the rolloff slider. The sound goes from hollow to soft, and the high harmonics get quieter in the spectrum.
 
-**Hover any bar in the spectrum** for a readout: which harmonic it is, its frequency, its multiple of the fundamental, and its amplitude as a fraction and a percentage. Hovering works anywhere in the bar's column rather than on the bar itself, since the 25th harmonic is only a few pixels tall.
+**Hover any bar in the spectrum** to see its harmonic number, its frequency, its multiple of the fundamental, and its amplitude as a fraction and a percentage. Hovering works anywhere in the bar's column, because the 25th harmonic is only a few pixels tall.
 
-The readout names both numbers, harmonic 3 and overtone 2, which is worth pointing out once. Harmonics are counted from the fundamental, overtones from the first tone above it, so they are permanently off by one and people mix them up for years. Hover the fundamental and it says so directly.
+The readout gives both the harmonic number and the overtone number. Harmonics are counted from the fundamental and overtones from the first tone above it, so harmonic 3 is overtone 2.
 
-Two things worth demonstrating with it:
+Two demonstrations use the readout:
 
-- Hover harmonic 2, then 4, then 8. Each is double the last, so each is an octave up. Slide 10 covers the same doubling.
-- Switch to odd only and hover an even harmonic. The readout goes orange and says it was removed, which makes the filter buttons concrete rather than abstract.
+- Hover harmonic 2, then 4, then 8. Each is double the one before, so each is an octave higher. Slide 8 covers the same doubling.
+- Switch to odd only and hover an even harmonic. The readout turns orange and shows that it was removed.
 
-Budget extra time here. Everything downstream depends on the idea that timbre is a recipe of overtones.
+Allow extra time here, because the filter slide builds on it.
 
-## Slide 7 - The Filter
+## Slide 7: The Filter
 
-Frequency response on top, filtered waveform in the middle, spectrum below, all redrawing live.
+The canvas shows the frequency response at the top, the filtered waveform in the middle and the spectrum at the bottom. All three redraw as you move the controls.
 
-Controls: source waveform, filter type (LP, HP, BP), slope (6, 12, 18, 24 dB/oct), cutoff (20 Hz to 15 kHz, exponential) and resonance. Audio runs a real oscillator through the matching filter.
+The controls are source waveform, filter type (LP, HP, BP), slope (6, 12, 18, 24 dB/oct), cutoff (20 Hz to 15 kHz, exponential) and resonance. The audio runs a real oscillator through the matching filter.
 
-Sweep the cutoff and the harmonics vanish from the top down. Push resonance far enough and the filter starts to ring.
+Sweep the cutoff down and the harmonics disappear from the top. Raise the resonance to hear a peak at the cutoff.
 
-## Slide 8 - Pitch & Frequency
+## Slide 8: Pitch & Frequency
 
-A two-octave piano keyboard (C3 to C5) alongside a logarithmic frequency slider covering 20 Hz to 20 kHz. The two stay in sync, so clicking a key moves the slider and vice versa. Note name and frequency read out above.
+The slide has a two-octave piano keyboard (C3 to C5) and a logarithmic frequency slider from 20 Hz to 20 kHz. They stay in sync, so clicking a key moves the slider. The note name and frequency are shown as well.
 
-The canvas draws the selected waveform at the chosen frequency with a period bracket, which makes doubling the frequency visibly halve the period.
+The canvas draws the selected waveform at the chosen frequency with a bracket marking one period. Doubling the frequency halves the period.
 
-## Slide 9 - Noise
+## Slide 9: Noise
 
-Noise has no pitch: all frequencies at once, in random proportion.
+Noise contains all frequencies at once in random proportion, so it has no pitch.
 
-- **White** - flat spectrum
-- **Pink** - rolls off about 3 dB per octave
-- **Brown** - rolls off about 6 dB per octave
+- **White** noise has a flat spectrum.
+- **Pink** noise falls about 3 dB per octave.
+- **Brown** noise falls about 6 dB per octave.
 
-A cutoff slider filters the result. Waveform on top, spectrum with a cutoff marker below. Filtered noise is how you get hi-hats, snares, wind, and surf.
+A cutoff slider filters the result, with the waveform at the top and the spectrum and cutoff marker below. Filtered noise makes hi-hats, snares, wind and surf.
 
-## Slide 10 - 1 Volt per Octave
+## Slide 10: 1 Volt per Octave
 
-How voltage becomes pitch. Each additional volt doubles the frequency, one octave up. The oscillator's tune knob decides what note 0V means; from there every semitone is 1/12 V, about 0.083 V.
+This slide shows how voltage sets pitch. Each added volt doubles the frequency, which is one octave up. The oscillator's tune knob sets the note at 0V, and each semitone is 1/12 V, or about 0.083 V.
 
-The canvas shows the voltage ladder against note names, with a base note slider so you can watch the whole mapping shift.
+The canvas shows voltages next to note names, and the base note slider shifts the whole mapping.
 
-This is a convention, not a law of physics. Buchla-style instruments use 1.2V per octave, and some vintage gear is volt-per-hertz. But 1V/oct is why modules from different makers work together.
+1V/oct is the most common standard in modular synthesizers. Buchla instruments use 1.2V per octave, and some vintage synthesizers use volts per hertz.
 
-## Slide 11 - Controlling Pitch
+## Slide 11: Controlling Pitch
 
-Three pitch sources side by side, all running on one shared clock so they can be heard against each other.
+The slide has three pitch sources side by side. The sequencer and the sample & hold run from one shared clock.
 
-- **Keyboard** - click keys, each sends a discrete voltage. The CV trace above records recent notes as a stepped line.
-- **Sequencer** - an eight-step grid, one C major scale from C4 to C5. Click a cell to set the pitch for that step, then press play.
-- **Sample & Hold** - grabs a random voltage on each clock tick. Unquantized by default, so the pitches land between the keys. **Quantize** snaps each voltage to the nearest note in C major without changing how the voltage was chosen, which is what a quantizer module does.
+- **Keyboard:** each key sends its own voltage. The CV trace above it records recent notes as a stepped line.
+- **Sequencer:** an eight-step grid covers one C major scale from C4 to C5. Click a cell to set the pitch for that step, then press play.
+- **Sample & Hold:** it takes a random voltage on each clock pulse. By default the voltages are not quantized, so the pitches fall anywhere in the octave. **Quantize** moves each voltage to the nearest note in C major.
 
-Behind the staircase are the twelve semitones from C4 to C5, with the seven C major degrees solid and labelled and the other five faint. With Quantize on, each sample also shows a hollow marker at the voltage as it arrived, joined by a dashed line to the note it was snapped to.
+The lines behind the staircase are the twelve semitones from C4 to C5. The C major notes are solid and labelled, and the other five are faint. With Quantize on, each sample also shows a hollow marker at the original voltage, joined by a dashed line to the note it was moved to.
 
-Run the sample & hold raw first and let it sound wrong, then switch Quantize on with it still running. Same randomness, same clock, and it turns into something usable. Exercise 2 has a quantizer module, so this sets that up.
+Run the sample & hold without quantizing first, then turn Quantize on while it plays. Exercise 2 repeats this with a quantizer module.
 
-Deliberate, programmed, random. All three are a cable swap apart.
+## Slide 12: Clocks
 
-## Slide 12 - Gates & Triggers
+A clock is a steady stream of pulses. The slide shows a clock running at one pulse per beat and three dividers that count it.
 
-A gate stays high while a key is held. A trigger is a brief pulse, roughly 1 to 10 ms, that marks a moment without any duration.
+The canvas has a row each for ×1, ÷2, ÷3 and ÷4 over 12 beats, with a playhead. The output buttons turn each row's click on and off, and only ×1 is on when the slide opens. The tempo slider runs from 40 to 240 BPM, and the canvas shows the tempo in hertz above the rows.
 
-Hold the gate button and the sound is a hard on and off, which is the point: no real instrument behaves that way. That sets up envelopes.
+Cover these points in order:
 
-## Slide 13 - Envelopes
+1. Dividing BPM by 60 gives hertz, so 120 BPM is 2 Hz.
+2. Sequencers that play sixteenth notes are usually clocked at four pulses per beat, which is 8 Hz at 120 BPM.
+3. A divider counts incoming pulses, so its outputs stay in time with the clock.
+4. ÷3 and ÷4 land together on beat 1 and again 12 beats later, which makes a polyrhythm.
+5. A pulse into a reset input sends a sequencer or divider back to its first step.
 
-Full ADSR with an A/D mode for percussion and a loop toggle. Sliders for attack, decay, sustain level, and release. The canvas draws the gate signal on top and the resulting envelope below, with a playhead that tracks the live trigger.
+The slide leaves out swing, clock multipliers and MIDI clock. The [Clocks chapter](https://signalfunctionset.com/synthesis/clocks/) on signalfunctionset.com covers them.
 
-Short attack, short decay, no sustain is a pluck. Slow attack, high sustain is a pad.
+## Slide 13: Gates & Triggers
 
-## Slide 14 - The VCA
+A gate stays high while a key is held. A trigger is a pulse of roughly 1 to 10 ms that marks the start of an event.
 
-A VCA multiplies a signal by a control voltage. It is a volume knob other modules can turn.
+Hold the gate button and the sound switches on and off at once. The envelope slide shows how to shape the start and end of the note.
 
-Manual mode holds a fixed level. Envelope mode hands control to the envelope, which is where the previous slide's shape finally becomes audible. Without a VCA the oscillator drones and notes have no beginning or end.
+## Slide 14: Envelopes
 
-## Slide 15 - The LFO
+The slide has a full ADSR, an A/D mode for percussion, and a loop toggle. There are sliders for attack, decay, sustain level and release. The canvas draws the gate at the top and the envelope below it, with a playhead that follows the live trigger.
 
-An oscillator too slow to hear, used to move a parameter instead.
+Short attack and decay with no sustain make a pluck. Slow attack with high sustain makes a pad.
 
-Rate, depth, shape (sine, triangle, square), and target (pitch, filter, amp). Same LFO in all three cases: on pitch it is vibrato, on the filter it is wah, on amplitude it is tremolo. Naming the effect after the destination rather than the source is the point.
+## Slide 15: The VCA
 
-## Slide 16 - Envelope as Modulation
+A VCA multiplies a signal by a control voltage, so other modules can set its level.
 
-The LFO repeats; an envelope fires once per note. Attack and decay sliders, plus a target picker.
+Manual mode holds a fixed level. In envelope mode the envelope sets the level, so each trigger makes a separate note. Without a VCA the oscillator sounds continuously.
 
-- Filter: brightness rises and falls per note, the classic subtractive pluck
-- Pitch: the note bends up an octave and glides back, good for toms and lasers
-- Amp: the VCA behavior from slide 14
+## Slide 16: The LFO
 
-An envelope is not a volume tool. It is a shape, and anything that accepts voltage can be given that shape.
+An LFO is an oscillator that runs too slowly to hear as a pitch, and it is used as a control signal.
+
+The controls are rate, depth, shape (sine, triangle, square) and target (pitch, filter, amp). Sent to pitch, the LFO makes vibrato. Sent to the filter it makes a wah effect, and sent to amplitude it makes tremolo. Point out that the LFO is the same each time and the name comes from the destination.
+
+## Slide 17: Envelope as Modulation
+
+An LFO repeats, and an envelope runs once per note. The slide has attack and decay sliders and a target picker.
+
+- Filter: the brightness rises and falls on each note, which makes a subtractive pluck.
+- Pitch: the note bends up an octave and back down, which is useful for toms.
+- Amp: this matches the VCA slide.
+
+An envelope can control any input that accepts a control voltage.
 
 ---
 
 # Part 2: Building the Classic Voice
 
-Recreate the fixed Minimoog path in VCV Rack and account for every piece of it.
+This part builds the Minimoog's signal path in VCV Rack and explains what each block does.
 
-## Slide 17 - Building the Classic Voice
+## Slide 18: Building the Classic Voice
 
-The Minimoog arrived in 1970 and settled what a synthesizer looks like: three oscillators into a mixer, a ladder filter, two contour generators, one signal path, no patch cables. Almost everything since is a variation on it.
+The Minimoog was released in 1970. It has three oscillators into a mixer, a ladder filter and two contour generators, wired inside the instrument so it needs no patch cables. Many synthesizers since have used a version of this signal path.
 
-Worth saying out loud: the Minimoog's contour generators are attack, decay, and sustain, with a switch that reuses the decay time as release. Close to ADSR, not quite.
+The Minimoog's contour generators have attack, decay and sustain controls, with a switch that makes the release use the decay time.
 
-## Slide 18 - Build the Voice
+## Slide 19: Build the Voice
 
-The classic voice assembled one block at a time, seven steps, with audio at every stage. This is the spine of the second half: the room watches the patch grow on screen, then builds the same thing themselves.
+The slide assembles the classic voice in seven steps, with audio at every step. People watch the patch grow on screen and then build it themselves in Exercise 1.
 
-| Step | Path | Concept | What it should sound like |
+| Step | Path | Concept | What it sounds like |
 |---|---|---|---|
-| 1 | VCO to Out | Waveshape | A drone. Switching waveforms is the only variable. |
-| 2 | + VCF | Timbre | The same drone with its top end taken off. |
-| 3 | + Pitch source | Pitch | Notes move, nothing articulates. Still continuous. |
-| 4 | + Envelope | Contour | Nothing. Deliberately nothing. |
-| 5 | + VCA | Dynamics | Notes start and stop. The big moment. |
-| 6 | + LFO | Modulation | Vibrato. |
-| 7 | + Envelope to VCF | The voice | Per-note filter movement, and the patch is complete. |
+| 1 | VCO to Out | Waveshape | A continuous note. Switching waveforms changes the timbre. |
+| 2 | + VCF | Timbre | The same note with fewer high harmonics. |
+| 3 | + Pitch source | Pitch | The pitch changes on each step, and the sound never stops. |
+| 4 | + Envelope | Contour | The same as step 3. |
+| 5 | + VCA | Dynamics | Separate notes. |
+| 6 | + LFO to VCF | Modulation | The brightness moves up and down. |
+| 7 | + Envelope to VCF | The voice | Each note starts bright, and the patch is complete. |
 
-Two beats to hit hard.
+Pause on two of the steps.
 
-**Step 4 catches people out, deliberately.** The envelope appears on the diagram with no cable attached and the audio does not change. Ask what happened before advancing. An envelope is only a shape and needs something to apply it, which is why the VCA gets its own step rather than being waved past.
+**At step 4, ask what changed.** The envelope appears on the diagram with no cable on its output, and the audio stays the same. The envelope needs something to control, and step 5 adds it.
 
-**Step 5 is the payoff.** Four steps of drone turn into notes. If the room reacts anywhere, it is here.
+**At step 5, let it play for a while.** The envelope now opens and closes the VCA, so the continuous sound becomes separate notes.
 
-The step through is reversible, so go back a step whenever someone misses it. The waveform buttons stay live the whole way through, which is worth using at step 7 to show that the choice made in step 1 is still audible under everything built on top of it.
+You can step backward as well as forward, so go back whenever someone misses something. The waveform buttons work at every step. Use them at step 7 to show that the oscillator's waveform still affects the finished voice.
 
 ### Hands-on: the exercise patches
 
-Each exercise patch is a rack with the modules laid out and **no cables**. That is deliberate. The room patches it, we do not demo a finished result. Each rack carries a Notes module with the brief in it, so anyone who falls behind can read ahead.
+Each exercise patch has the modules laid out and **no cables**, so people make every connection themselves. Each rack has a Notes module with the brief in it.
 
-Every exercise builds on the last, so the racks are cumulative. Open the next file rather than editing the previous one.
+Each exercise builds on the one before, so the racks are cumulative. Open the next file rather than editing the previous one.
 
-## Exercise 1 - Basic Voice (25 min)
+## Exercise 1: Basic Voice (25 min)
 
 `Patches/1 - Basic Voice.vcv`
 
 On the rack: VCO, VCF, VCA-1, ADSR, LFO, VCMixer, Mult, Scope, Audio.
 
-Build the subtractive voice one stage at a time, checking the sound after each cable:
+Build the voice one stage at a time, and check the sound after each cable:
 
-1. VCO out to Audio. First sound in the room. Move between the four waveform outputs and hear slide 5 for real.
-2. Insert the VCF. Sweep cutoff while it drones, then crank resonance and sweep again.
-3. ADSR to the VCF cutoff CV input. Now brightness moves per note.
-4. VCA after the VCF, driven by the envelope. Notes finally start and stop.
+1. Patch the VCO output to Audio, and try each of the four waveform outputs.
+2. Insert the VCF. Sweep the cutoff, then raise the resonance and sweep again.
+3. Patch the ADSR to the VCF cutoff CV input, so the envelope controls the brightness.
+4. Put the VCA after the VCF, with the envelope controlling it, to get separate notes.
 
-The question printed on the rack is the good one: **how do you play this patch with no sequencer and no keyboard?** The LFO is sitting right there. A square LFO into the ADSR gate makes the patch play itself, which is the first hint that Part 3 is coming. Let the room find it rather than showing them.
+The Notes module asks **how you can play this patch without a sequencer or a keyboard**. Let people try it before you show them. One answer is a square wave from the LFO into the ADSR gate, which uses the LFO as a clock.
 
-Point at the Mult and the VCMixer. VCV would let you stack cables on one output, but patching through the real modules is how hardware behaves, and the habit transfers.
+Show people the Mult and the VCMixer. VCV lets you stack cables on one output, but hardware needs a mult or a mixer, so using them here is good practice.
 
-If someone hears nothing, check the Audio device before checking anything else.
+If someone hears nothing, check the Audio device first.
 
 ```
 Gate ──→ ADSR ──┬──→ VCF (cutoff CV)
@@ -292,131 +305,132 @@ Gate ──→ ADSR ──┬──→ VCF (cutoff CV)
 VCO ──→ VCF ──→ VCA ──→ Audio
 ```
 
-One ADSR on this rack, feeding both destinations. The second envelope arrives when someone asks why the filter and the volume have to move together.
+This rack has one ADSR for both destinations, so the filter and the volume move together. Add a second one from the module browser if someone wants to shape them separately.
 
-## Exercise 2 - Pitch & Rhythm (25 min)
+## Exercise 2: Pitch & Rhythm (25 min)
 
 `Patches/2 - Pitch and Rhythm.vcv`
 
-Adds a control row: MIDI-to-CV, SEQ-3, Random, a second LFO, Process, and a Quantizer.
+This rack adds a row of control modules: MIDI to CV, SEQ-3, Random, a second LFO, Process and a Quantizer.
 
-- **MIDI to CV** connects an external keyboard, or the computer keyboard if nobody brought one. CV out to V/OCT, gate out to the ADSRs.
-- **SEQ-3** is a 3×8 pitch and gate sequencer with its own clock, so no separate clock module is needed. Row one to V/OCT, gates to the envelopes. Program a bass line, then pull steps out and change the gate length.
-- **Random into LFO into Process** is the generative path. Process gives you the sample & hold output from slide 11. This is where the random pitches stop being an idea on a slide.
-- **Quantizer** last, once the random line has been heard raw. Constraining it to a scale is the difference between a sound effect and a part.
+- **MIDI to CV** connects an external keyboard or the computer keyboard. Patch CV to V/OCT and the gate to the ADSR.
+- **SEQ-3** is an eight-step sequencer with three CV rows, a gate per step, and its own clock. Patch row one to V/OCT and the trigger output to the ADSR. Program a bass line, then turn off some gates to make rests.
+- **One clock for the patch.** Patch the second LFO's square output to the SEQ-3 Clock input. SEQ-3 moves one step per LFO cycle and its own clock stops. At 2 Hz it runs at 120 steps per minute. Then patch the SEQ-3 Clock output to the Process Gate input, so the sample & hold follows the same clock.
+- **A divided clock.** SEQ-3's output for step 1 goes high once per eight steps, so it works as a ÷8 output.
+- **Random into Process.** Patch Random to the Process voltage input. The sample & hold output gives a new random voltage on each clock pulse, as on slide 11.
+- **Quantizer.** Play the random voltages without it first, then add it between Process and V/OCT to move them to a scale.
 
-## Exercise 3 - Modulation & Variation (20 min)
+## Exercise 3: Modulation & Variation (20 min)
 
 `Patches/3 - Modulation and Variation.vcv`
 
-Adds routing and utility modules, which is where most people get stuck when they buy their first case.
+This rack adds routing and utility modules.
 
-- **Sequential switches (1→4, 4→1)** send one signal to up to four destinations, or pick between several sources. Rhythmic routing.
-- **Mutes** drop signals by hand, which is most of what live performance on a modular actually is.
-- **8VERT** attenuates and inverts. Worth dwelling on: this is how you make a modulation source too strong become one that is musical. The little arrows mean inputs are normaled to the next channel down, so one signal can feed several destinations at different amounts from a single cable.
-- **Noise** is now on the rack. Into the filter it is percussion, into sample & hold it is the random source from slide 11.
+- **Sequential switches (1→4, 4→1)** send one signal to up to four destinations in turn, or choose between several sources in turn.
+- **Mutes** turn signals off and on by hand, which is useful in live performance.
+- **8VERT** attenuates and inverts. Spend extra time here, because most modulation needs to be reduced before it suits its destination. The small arrows show that inputs are normaled to the next channel down, so one signal can feed several destinations at different amounts from a single cable.
+- **Noise** into the filter makes percussion, and noise into the sample & hold gives random voltages.
 
-## Exercise 4 - Effects (15 min)
+The rack also contains Chorus, Flanger, Phaser and Reverb from VCV Pro, which this exercise does not use. See the note under Exercise 4.
+
+## Exercise 4: Effects (15 min)
 
 `Patches/4 - Effects.vcv`
 
-Same rack, now with Delay, Chorus, Flanger, Phaser, and Reverb.
+This is the same rack with Delay, Chorus, Flanger, Phaser and Reverb.
 
-No agenda here beyond letting people play. If the group wants structure: run the VCA output through delay with feedback high enough to self-oscillate, then modulate the delay time. It is the same "anything into anything" idea in a new place.
+**Only the Delay is in the free version of Rack.** Chorus, Flanger, Phaser and Reverb belong to VCV Pro, which comes with the paid Rack 2 Pro, so they may not load for people on the free version. For a free reverb, ask people to add Plateau by Valley from the VCV Library before the workshop.
+
+Let people experiment. If the group wants a task, run the VCA output through the delay with the feedback high enough to self-oscillate, then modulate the delay time.
 
 ---
 
 # Part 3: Breaking the Paradigm
 
-Do the things the fixed path cannot.
+This part re-patches the voice in ways the Minimoog's fixed wiring does not allow.
 
-## Slide 19 - Next Steps
+## Slide 20: Next Steps
 
-The closing slide, and the one people will photograph. Three columns of low or no cost ways to carry on.
+The closing slide has three columns of free or low-cost ways to continue.
 
-**Start for free.** VCV Rack, the same software from the exercises. Befaco, Mutable Instruments, 4ms, ALM/Busy Circuits, Bastl and Erica Synths all publish official modules to the library, free or cheap, so the slide doubles as a "try before you buy hardware" argument. Signal Function Set comes last in that column, after the other makers rather than ahead of them.
+**Start for free.** VCV Rack is the software from the exercises. Its library has versions of hardware by Befaco, Mutable Instruments, 4ms, ALM/Busy Circuits, Bastl and Erica Synths, so people can try a module before buying it. The Signal Function Set modules are listed last.
 
-**Borrow the hardware.** Synth Library membership, and the current lending shelf: Moog Mother-32, Instruo Seashell, Korg Monologue, Make Noise 0-Coast, and assorted Pittsburgh Modular. Check the list is still accurate before each run.
+**Borrow the hardware.** Synth Library members can borrow a Moog Mother-32, an Instruo Seashell, a Korg Monologue, a Make Noise 0-Coast and several Pittsburgh Modular instruments. Check that the list is still accurate before each workshop.
 
-**Read a book.** Welsh's Synthesizer Cookbook for patch recipes, Allen Strange for the theory, Omri Cohen for anything VCV specific.
+**Keep reading.** Introduction to Sound Synthesis is the full guide on signalfunctionset.com. The books are Welsh's Synthesizer Cookbook for patches, Allen Strange for theory, and Omri Cohen's cookbooks for VCV Rack.
 
-Leave this up while people pack away and ask questions. Both URLs are on the slide (vcvrack.com and synthlibraryportland.org) so nobody has to write anything down in a hurry.
-
-Note this replaced the old Breaking the Paradigm slide. The three re-routes it showed are still in the hands-on section below, where they are demonstrated rather than listed.
+Leave this up while people pack away and ask questions. The slide shows all three web addresses: vcvrack.com, synthlibraryportland.org and signalfunctionset.com/synthesis.
 
 ### Hands-on: breaking it
 
-Run this on the Exercise 3 or 4 rack, which already has everything except a second oscillator. Add that from the module browser before starting, since two of the three sections below want it.
+Use the Exercise 3 or 4 rack, and add a second VCO from the module browser before you start.
 
 ## Breaking pitch (10 min)
 
-The Minimoog assumed pitch arrived from a keyboard as discrete equal-tempered notes.
+The Minimoog's pitch usually came from its keyboard, as separate equal-tempered notes.
 
-- LFO into V/OCT. Slow is vibrato. Speed it up and it becomes a siren, then a blur. Pitch is continuous now, not stepped.
-- Noise into Process, sample & hold output into V/OCT. Pitch becomes unpredictable. Then put the quantizer in the path and take it back out, so the room hears what quantizing actually does.
-- Push an LFO past audio rate into V/OCT. The distinction between modulation and a second oscillator disappears. That is FM, where pitch and timbre stop being separate things.
-
-Idea: when pitch is not locked to a keyboard, melody becomes texture.
+- Patch an LFO into V/OCT. A slow LFO makes vibrato, and a faster one sounds like a siren.
+- Patch noise into Process and the sample & hold output into V/OCT for random pitches. Add the quantizer and take it out again so people can hear what it does.
+- Raise the LFO to audio rate. People stop hearing the pitch move and hear a change in timbre. This is frequency modulation, or FM.
 
 ## Breaking timbre (10 min)
 
-The Minimoog only subtracted. Start bright, filter down.
+The Minimoog patch starts with a bright waveform and filters it.
 
-- Second VCO into the first VCO's FM input. The result is harmonic content no filter can produce, because the filter can only remove.
-- Send an audio-rate signal into the VCF cutoff CV. The filter stops being a shaper and becomes part of the sound.
-- Max the resonance until the VCF self-oscillates into a sine, unplug the oscillator entirely, and sequence the filter. The thing that was removing harmonics is now the only thing making sound.
-- Two audio signals through the VCA is amplitude modulation, which gets partway to metallic. True four-quadrant ring modulation needs a module from the library, so treat it as a mention rather than a demo unless there is spare time.
-
-Idea: anything can modulate anything, and the interesting timbres come from connections nobody designed for.
+- Patch the second VCO into the first VCO's FM input. This adds frequencies that were not in the original waveform.
+- Patch an audio-rate signal into the VCF cutoff CV, which also adds new frequencies.
+- Raise the resonance until the VCF self-oscillates as a sine, unplug the oscillator, and sequence the filter cutoff. The filter is now the sound source.
+- Patch one audio signal into the VCA's input and another into its CV for amplitude modulation. Ring modulation needs a module from the library, so mention it unless you have spare time.
 
 ## Breaking rhythm (10 min)
 
-The Minimoog had no sequencer at all. It was one note at a time, played by hand. Part 2 already broke that, so go further.
+The Minimoog has no sequencer, so the player's hands set its rhythm. Exercise 2 added a sequencer and a clock.
 
-- Slow LFO or random voltage into the SEQ-3 clock input. Tempo drifts and breathes instead of sitting on a grid.
-- Self-patch: send a SEQ-3 CV row back into its own clock input, so the pitch values set the clock speed.
-- Run gates through the 1→4 sequential switch so successive triggers land on different destinations. One gate stream, several rhythms.
-- Mult the gate and give the filter and amplitude envelopes different shapes. Same notes, and it stops sounding like the same sequence.
+- Unplug the SEQ-3 **Clock** input so it uses its own clock, and turn up its Tempo CV knob. Patch a slow LFO or a slow random voltage into the **Tempo** input, and the tempo drifts.
+- Patch a SEQ-3 CV row into its own **Tempo** input, so each step's value sets how long that step lasts.
+- Run the gates through the 1→4 sequential switch so that successive triggers go to different destinations.
+- Send the gate to two envelopes with different shapes, one for the filter and one for the amplitude.
 
-Idea: rhythm off the grid gets organic, or chaotic, depending how hard you push.
+Use the Tempo input for the first two, and not the Clock input. The Clock input moves one step per rising pulse and ignores the size of the voltage. If a CV row is patched to it, the sequence stops, because the row's voltage only changes when the sequencer steps.
 
 ## If there is time left
 
-`Patches/5 - Designers.vcv` is a showcase rack of third-party modules with a Notes panel per maker: 4ms, Audible Instruments (the Mutable Instruments line, renamed), Befaco, Valley, Vult, and Signal Function Set. Useful for the "what do I buy or install next" conversation.
+`Patches/5 - Designers.vcv` is a rack of third-party modules with a Notes panel for each maker: 4ms, Audible Instruments (VCV's versions of the Mutable Instruments modules, renamed), Befaco, Valley, Vult and Signal Function Set. It is useful when people ask what to install or buy next. People need to add these plugins from the VCV Library before they open it.
 
-`Patches/6 - Connecting to Hardware.vcv` is the only pre-patched file in the set. MIDI Thing V2 and a 16-channel audio interface, for anyone who owns hardware and wants VCV to talk to it.
+`Patches/6 - Connecting to Hardware.vcv` is the only file that is already patched. It has MIDI Thing V2 and a 16-channel audio interface, for people who want to connect VCV to hardware.
 
 ---
 
 ## Wrap-up (5 min)
 
-| Question | Minimoog answer | Modular answer |
+| Question | Minimoog | Modular |
 |---|---|---|
-| What note? | Keyboard, discrete notes | Sequencer, LFO, noise, another oscillator |
-| What does it sound like? | Subtractive filtering | FM, ring mod, waveshaping, self-oscillation |
-| When? | The player's hands | Clocks, dividers, generative feedback |
+| What note? | Keyboard | Sequencer, LFO, noise, another oscillator |
+| What does it sound like? | Subtractive filtering | FM, ring modulation, waveshaping, self-oscillation |
+| When? | The player's hands | Clocks, dividers, self-patching |
 
 ### Where to go next
 
 - Mixing several voices, and polyphony
 - Third-party modules and the VCV library
 - Generative and self-playing patches
-- Getting signal in and out of hardware
+- Getting signals in and out of hardware
 
 ### Resources
 
-- VCV Rack manual and the community module library
-- Omri Cohen's YouTube channel, the best VCV Rack tutorials going
-- *Patch & Tweak*, Kim Bjørn
+- [Introduction to Sound Synthesis](https://signalfunctionset.com/synthesis/), the interactive guide on signalfunctionset.com
+- The VCV Rack manual and module library
+- Omri Cohen's YouTube channel, for VCV Rack tutorials
+- *Patch & Tweak* by Kim Bjørn
 - Learning Modular (learningmodular.com)
 
 ---
 
 ## Module list
 
-Everything below is VCV Fundamental or Core, so it ships with Rack and nobody has to install anything before the workshop.
+Exercises 1 to 3 use only VCV Fundamental and Core modules, which come with the free version of Rack. The racks for Exercises 3 and 4 also contain four VCV Pro effects, marked below.
 
-| Role | Module | First appears |
+| Role | Module | First used |
 |---|---|---|
 | Oscillator | VCO | Exercise 1 |
 | Filter | VCF | Exercise 1 |
@@ -427,14 +441,16 @@ Everything below is VCV Fundamental or Core, so it ships with Rack and nobody ha
 | Scope | Scope | Exercise 1 |
 | Audio output | Audio 2 | Exercise 1 |
 | Keyboard input | MIDI to CV | Exercise 2 |
-| Sequencer | SEQ-3 (own clock, no separate clock module) | Exercise 2 |
+| Sequencer | SEQ-3 | Exercise 2 |
+| Clock | LFO (square output), or the clock inside SEQ-3 | Exercise 2 |
 | Random / S&H | Random, Process | Exercise 2 |
 | Quantizer | Quantizer | Exercise 2 |
 | Routing | Sequential Switch 1→4 and 4→1, Mutes, 8VERT | Exercise 3 |
 | Noise | Noise | Exercise 3 |
-| Effects | Delay, Chorus, Flanger, Phaser, Reverb | Exercise 4 |
+| Delay | Delay | Exercise 4 |
+| Other effects | Chorus, Flanger, Phaser, Reverb (**VCV Pro, paid**) | Exercise 4 |
 
-Add from the browser for Part 3: a second VCO. A dedicated clock divider and a ring modulator are worth naming but are not needed.
+For Part 3, add a second VCO from the browser. Fundamental has no clock divider, so anyone who wants one can add a module from the library, such as Count by Signal Function Set.
 
 ## Patches
 
@@ -446,4 +462,3 @@ Add from the browser for Part 3: a second VCO. A dedicated clock divider and a r
 | `4 - Effects.vcv` | none, patched live | Exercise 4 |
 | `5 - Designers.vcv` | none | Third-party module tour, if time allows |
 | `6 - Connecting to Hardware.vcv` | pre-patched | Hardware I/O, if anyone asks |
-

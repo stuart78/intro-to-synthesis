@@ -1,71 +1,49 @@
 ---
 title: Intro to Synthesis
+description: "Intro to Synthesis is an interactive workshop on the fundamentals of subtractive synthesis. We build a classic synthesizer voice in VCV Rack from oscillator to VCA and then take it apart, and nearly every slide has a live Web Audio example."
 date: 2026-03-29
-location: Synth Library Portland
+learn: [the-classic-voice, build-the-voice]
+updated: 2026-10-13
+tags: [eurorack, workshop]
+image: /images/intro-to-synthesis.jpg
+imageAlt: "Intro to Synthesis workshop title slide: Synth Library Portland header logo on a teal background"
+category: workshops
+subhead: "An interactive introduction to subtractive synthesis"
 ---
 
-# Intro to Synthesis
+A hands-on workshop at [Synth Library Portland](https://www.synthlibraryportland.org) on the fundamentals of subtractive synthesis. We start from nothing, build a classic synthesizer voice in [VCV Rack](https://vcvrack.com/), then take it apart.
 
-A hands-on workshop at [Synth Library Portland](https://www.synthlibraryportland.org) on the fundamentals of subtractive synthesis. We started from nothing, built a complete classic voice in [VCV Rack](https://vcvrack.com/), and then spent the last stretch taking it apart.
+Nearly every slide has a live Web Audio example, including a keyboard you can click, a sequencer whose steps you set by clicking, filter sweeps that redraw the spectrum as you drag, and envelopes you can hold and release, so each idea can be heard as soon as it is introduced.
 
-The deck is a single HTML file with live Web Audio on nearly every slide: a clickable keyboard, a click-to-set sequencer, filter sweeps that redraw the spectrum as you drag, envelopes you can hold and release. I wanted the concepts to be things you could hear rather than diagrams you had to take my word for.
+The material from this workshop now has a longer written form in [Introduction to Sound Synthesis](/synthesis/), an interactive guide on this site that starts from the same subtractive voice and continues through FM, wavetables, sampling, sequencers and effects. The deck below is the shorter version, paced for a single workshop session.
 
-**[View the interactive slide deck →](https://github.com/stuart78/intro-to-synthesis)**
+<a href="/intro-to-synthesis/" class="slideshow-button">Start Slideshow</a> <span style="color:rgba(0,0,0,0.45);font-size:0.85rem;margin-left:0.5rem;position:relative;top:-2px">Looks best at 16:9</span>
 
 ## What we covered
 
-The workshop hangs on three questions every synthesizer answers: what does it sound like (timbre), what note is it (pitch), and when does it happen (rhythm). Every module we touched belongs to one of those.
+The workshop sorts the parts of a synthesizer by three questions about a sound: what it sounds like (timbre), what note it plays (pitch), and when it happens (rhythm). On a modular synthesizer, control voltages and audio signals are both voltages and differ mainly in how fast they change, which is why most outputs can be patched into most inputs.
 
-The definition lives on the title slide, said over the top of the patch that's already running: a synthesizer makes musical sound electronically rather than picking it up off a string or a reed, and subtractive means starting with more harmonics than you want and taking some away. A filter can only ever take away, which is why these patches start bright. Closing the cutoff in front of people shows it faster than a slide would.
+The timbre section covers the oscillator and the filter. It goes through the four basic waveforms, shows how adding overtones to a sine wave builds up a sawtooth, and then introduces the filter's cutoff, resonance and slope. Subtractive synthesis starts from a waveform that contains many harmonics and uses a filter to remove some of them, so the patches in the workshop start bright and get darker as the filter closes.
 
-### Part 1: Foundations
+The pitch section covers frequency and the octave, noise, and the 1V/oct standard used on modular hardware, then compares three ways to drive pitch: a keyboard, a sequencer and a sample and hold. The last section, on rhythm and dynamics, covers gates and triggers, ADSR envelopes, the VCA and the LFO. An LFO sent to pitch produces vibrato, sent to the filter cutoff it produces a wah effect, and sent to amplitude it produces tremolo.
 
-- **Voltage Basics** Amplitude, frequency, waveshape. Three properties that describe every signal in the case.
-- **CV = Audio** There's no electrical difference between an audio signal and a control signal. Both are voltage over time. Only the speed and your intent differ, which is why anything in a modular can control anything else.
+## Building the voice
 
-### Timbre
+We then build the voice in seven steps, with audio at every stage: oscillator, filter, pitch source, envelope, VCA, LFO, and a second envelope on the cutoff. This is the signal path Moog used in the Minimoog in 1970, and most synthesizers since have used a variation of it.
 
-- **Four Waveforms** Sine, sawtooth, square, triangle. One pitch, four harmonic recipes.
-- **Fundamentals & Overtones** An interactive harmonic builder. Pick a fundamental, add overtones one at a time, and watch a sine wave grow into a sawtooth. The relationship holds wherever you put the fundamental.
-- **The Filter** Cutoff, resonance, slope, and the three filter types. Sweep harmonics in and out until the filter starts to sing.
+I most enjoy teaching step four. You add the envelope and the sound does not change, because the envelope produces a control signal and nothing is using it yet. In step five the VCA arrives, the envelope opens and closes it, and the drone of the first four steps becomes separate notes. That is usually the point where people understand what a VCA is for. The patch files have the modules laid out and no cables connected, because people learn patching by making the connections themselves rather than by watching me make them.
 
-### Pitch
+## Breaking it apart
 
-- **Pitch & Frequency** Why doubling the frequency puts you an octave up.
-- **Noise** Every frequency at once. Filter it and shapes appear: rumble, hiss, wind, surf.
-- **1 Volt per Octave** The convention that lets modules from different makers agree on what a note is.
-- **Controlling Pitch** A keyboard, a sequencer and a sample & hold running side by side on one clock, so you can hear them against each other. Deliberate, programmed, random.
+The last part of the workshop rewires the classic voice. The LFO is sped up past audio rate and patched into the filter, the pitch source is replaced with an envelope, and the sequencer is clocked from its own output. The modules stay the same throughout, and only the cables change.
 
-### Rhythm & Dynamics
+## Materials and next steps
 
-- **Gates & Triggers** The difference between "hold this note" and "fire this event."
-- **Envelopes** ADSR, and how a value moves across the life of a note.
-- **The VCA** Where the envelope meets the audio. Without one the oscillator just drones.
-- **The LFO** An oscillator too slow to hear, used to move a parameter. Vibrato, wah and tremolo are the same module pointed at three destinations.
-- **Envelope as Modulation** The same envelope routed to filter, pitch, and amplitude.
+For more on how a waveform's shape sets its timbre, the interactive [How wavetables work](https://wavestack.app/learn/how-wavetables-work/) guide continues from where the oscillator section stops, and [The Harmonic Series](/guides/harmonic-series/) covers overtones in depth.
 
-### Part 2: The Classic Voice
+VCV Rack is free, and Befaco, Mutable Instruments, 4ms, ALM, Bastl, and Erica Synths all publish modules to its library, so you can try one before buying hardware. For further reading, I suggest *Welsh's Synthesizer Cookbook* by Fred Welsh, *Electronic Music: Systems, Techniques, and Controls* by the composer Allen Strange, and the VCV Rack tutorials by the composer and educator Omri Cohen.
 
-Then we built it. There's a slide that assembles the whole voice one block at a time, seven steps, with audio at every stage: oscillator, then filter, then a pitch source, then an envelope, then the VCA, then an LFO, then a second envelope on the cutoff. This is the architecture Robert Moog settled in 1970 with the Minimoog, and nearly every synthesizer since is a variation on it.
+- **[Interactive slide deck](/intro-to-synthesis/)**: the deck is a single file that runs in any modern browser and works offline. The source is on [GitHub](https://github.com/stuart78/intro-to-synthesis).
+- **VCV Rack patches**: six starting racks in the [repo](https://github.com/stuart78/intro-to-synthesis) under `/Patches`, with no cables connected and each exercise's brief written on a Notes module inside the rack.
 
-Step four is the one I like teaching. You add the envelope and nothing happens, because an envelope is only a shape and it isn't driving anything yet. Then the VCA arrives in step five and four steps of droning turn into notes. A few people who had owned synths for years told me that was when the VCA made sense to them.
-
-Everything in the deck is described as blocks rather than as any particular instrument, so it works whether you're in front of a rack, a laptop, or a hardware mono. The patch files that go with it ship with the modules laid out and no cables in them, which was also deliberate. You don't learn patching by watching someone else patch.
-
-### Part 3: Breaking the Paradigm
-
-The classic voice is a starting point. The last stretch takes the patch apart: the LFO sped past audio rate into the filter, the pitch source unplugged and an envelope put in its place, the sequencer clocked from its own output. Same seven blocks each time, different cables. Self-oscillate the filter, unplug the oscillator, and sequence the filter instead.
-
-### Next steps
-
-The deck closes on ways to carry on without spending much. VCV Rack is free, and Befaco, Mutable Instruments, 4ms, ALM/Busy Circuits, Bastl and Erica Synths all publish official modules to the library, so you can try a module before buying the hardware. Synth Library lends out gear, currently including a Moog Mother-32, an Instruo Seashell, a Korg Monologue, a Make Noise 0-Coast and various Pittsburgh Modular. And for reading: Welsh's Synthesizer Cookbook for patch recipes, Allen Strange for theory, Omri Cohen for anything VCV specific.
-
-## Materials
-
-- **[Interactive slide deck](https://github.com/stuart78/intro-to-synthesis)** - one HTML file, runs in any modern browser, works offline
-- **VCV Rack patches** - the six starting racks are in the repo under `/Patches`, unpatched, with the brief for each exercise written on a Notes module inside
-- **Talk track** - my speaker notes for every slide, in the repo as `talk-track.md`
-
-Built with plain HTML, CSS, JavaScript, and the Web Audio API. No frameworks, no build step, no dependencies.
-
-Thanks to Synth Library Portland for hosting.
+Thanks to [Synth Library Portland](https://www.synthlibraryportland.org) for hosting.

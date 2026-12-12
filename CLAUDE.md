@@ -7,11 +7,17 @@ Interactive single-file HTML slide deck for a workshop at Synth Library Portland
 - `intro-to-synthesis-slides.html` - the entire deck (single file, HTML + CSS + JS)
 - `intro-to-synthesis-outline.md` - workshop outline (slide inventory + hands-on VCV sequence)
 - `talk-track.md` - speaker notes, one section per slide, then the VCV Rack walkthrough
-- `signalfunctionset-page.md` - write-up page for signalfunctionset.com
+- `signalfunctionset-page.md` - copy of the live page in the `signalfunctionset-web` repo (`src/content/projects/intro-to-synthesis.md`)
 - `Patches/` - the six VCV Rack patches used in the workshop
 - `Web Export/intro-to-synthesis-slides.html` - deploy copy, must be kept byte-identical to the root file
 
 When the deck changes, re-copy it to `Web Export/` in the same commit.
+
+The site hosts its own copy of the deck at `public/intro-to-synthesis/index.html` in `signalfunctionset-web`. That copy has extra SEO tags in its `<head>`, so port the body across and keep its head.
+
+## Writing Style
+
+All copy follows `WRITING-STYLE.md` in the `signalfunctionset-web` repo: the slides, canvas labels, talk track, outline, README and the Notes modules in the patches. Read it before writing copy, and read each new sentence back against its five questions.
 
 ## Browser Testing
 
@@ -53,14 +59,17 @@ Note this also means **the in-app Browser pane cannot test deep linking**: it se
 | 9 | 8 | Noise |
 | 10 | 9 | 1 Volt per Octave |
 | 11 | 10 | Controlling Pitch |
-| 12 | 11 | Gates & Triggers |
-| 13 | 12 | Envelopes |
-| 14 | 13 | The VCA |
-| 15 | 14 | The LFO |
-| 16 | 15 | Envelope as Modulation |
-| 17 | 16 | Building the Classic Voice |
-| 18 | 17 | Build the Voice (7-step interactive builder) |
-| 19 | 18 | Next Steps |
+| 12 | 11 | Clocks |
+| 13 | 12 | Gates & Triggers |
+| 14 | 13 | Envelopes |
+| 15 | 14 | The VCA |
+| 16 | 15 | The LFO |
+| 17 | 16 | Envelope as Modulation |
+| 18 | 17 | Building the Classic Voice |
+| 19 | 18 | Build the Voice (7-step interactive builder) |
+| 20 | 19 | Next Steps |
+
+Adding or moving a slide means updating `data-slide`, the `switch` in `drawCurrentSlide()`, the `current === 13` checks in the envelope code, the counter's initial text, this table, the outline and the talk track.
 
 ## Chart / Visualization Style
 
@@ -128,7 +137,7 @@ All text sizes are standardized. Do NOT add inline `font-size` overrides - use t
 ### Special-purpose (OK to inline)
 - Pitch note display: 32px (data readout, slide 8)
 - Pitch freq readout: 16px (monospace data, slide 8)
-- Envelope ADSR labels: 12px (tight control panel, slide 13)
+- Envelope ADSR labels: 12px (tight control panel, slide 14)
 - Canvas axis/annotation labels: 10–13px Source Code Pro (chart-specific)
 
 ## HTML Slide Style Rules
@@ -164,8 +173,7 @@ These rules apply when writing slide HTML. Follow them for every new or modified
 - CSS makes it non-italic with slightly heavier weight. No color - callouts stay dim.
 
 ### Punctuation
-- **No em dashes.** Use a regular hyphen with spaces (` - `) instead of `—` everywhere: HTML text, JS strings, comments, canvas labels, and the markdown docs.
-- **Keep the spaces when replacing one.** `fast —20 Hz` becoming `fast -20 Hz` reads as negative twenty. It must be `fast - 20 Hz`. Check with `grep -n ' -[0-9]'` after any em dash sweep.
+- **No em dashes, and no spaced hyphen (` - `) standing in for one** in anything a reader sees. Recast the sentence with a colon, a comma, parentheses or a full stop. Code comments are exempt from the hyphen rule.
 - Numeric ranges use `to` or a plain hyphen (`20 Hz to 15 kHz`, `1-10 ms`), never an en dash, in anything user-visible.
 
 ### Checklist before finishing a slide
@@ -173,5 +181,5 @@ These rules apply when writing slide HTML. Follow them for every new or modified
 2. No inline `color` on body text, `<strong>`, `<h3>`, or `<h4>`
 3. Canvas text uses `#1a1a1a` / `#888` / `#999` only (no semantic color on data)
 4. `desc-text` only on genuinely secondary helper text, not main content
-5. No em dashes anywhere
+5. No em dashes anywhere, and no ` - ` used as a dash in visible copy
 6. JS syntax validates: `sed -n '/<script>/,/<\/script>/p' file | sed '1d;$d' | node -c`
