@@ -308,7 +308,7 @@
   <div class="slide" data-slide="1">
     <div class="content">
       <div class="g top fade-up" style="grid-column: 1 / -1; grid-row: 1;">
-        <p class="section-marker">Part 1 · Overview</p>
+        <p class="section-marker">Overview</p>
         <h2>Three Questions</h2>
       </div>
       <div class="g top fade-up d2" style="grid-column: 1 / 4; grid-row: 2 / -1;">
@@ -333,7 +333,7 @@
   <div class="slide" data-slide="2">
     <div class="content">
       <div class="g top fade-up" style="grid-column: 1 / -1; grid-row: 1;">
-        <p class="section-marker">Part 1 · Foundations</p>
+        <p class="section-marker">Foundations</p>
         <h2>Voltage Basics</h2>
       </div>
       <div class="g top fade-up d2" style="grid-column: 1 / 4; grid-row: 2;">
@@ -358,7 +358,7 @@
   <div class="slide" data-slide="3">
     <div class="content">
       <div class="g top fade-up" style="grid-column: 1 / -1; grid-row: 1;">
-        <p class="section-marker">Part 1 · Key Insight</p>
+        <p class="section-marker">Key Insight</p>
         <h2>CV = Audio</h2>
       </div>
       <div class="g top fade-up d1" style="grid-column: 1 / 4; grid-row: 2 / 4;">
@@ -386,7 +386,7 @@
   <div class="slide" data-slide="4">
     <div class="content">
       <div class="g top fade-up" style="grid-column: 1 / -1; grid-row: 1;">
-        <p class="section-marker">Part 1 · Timbre</p>
+        <p class="section-marker">Timbre</p>
         <h2>Four Waveforms</h2>
       </div>
       <div class="g top fade-up d2" style="grid-column: 1 / 4; grid-row: 2;">
@@ -415,7 +415,7 @@
   <div class="slide" data-slide="5">
     <div class="content">
       <div class="g top fade-up" style="grid-column: 1 / -1; grid-row: 1;">
-        <p class="section-marker">Part 1 · Timbre · Pitch</p>
+        <p class="section-marker">Timbre · Pitch</p>
         <h2>Fundamentals &amp; Overtones</h2>
         <p style="margin-top: 6px;">Most pitched sounds contain several frequencies. The lowest is the <strong>fundamental</strong>, which sets the note you hear. Each tone above it is an <strong>overtone</strong>, at a whole-number multiple of that frequency.</p>
       </div>
@@ -470,7 +470,7 @@
   <div class="slide" data-slide="6">
     <div class="content">
       <div class="g top fade-up" style="grid-column: 1 / -1; grid-row: 1;">
-        <p class="section-marker">Part 1 · Timbre</p>
+        <p class="section-marker">Timbre</p>
         <h2>The Filter</h2>
       </div>
       <div class="g top fade-up d2" style="grid-column: 1 / 4; grid-row: 2 / -1; display: flex; flex-direction: column; justify-content: space-between;">
@@ -524,7 +524,7 @@
   <div class="slide" data-slide="7">
     <div class="content">
       <div class="g top fade-up" style="grid-column: 1 / -1; grid-row: 1;">
-        <p class="section-marker">Part 1 · Pitch</p>
+        <p class="section-marker">Pitch</p>
         <h2>Pitch &amp; Frequency</h2>
       </div>
       <div class="g top fade-up d2" style="grid-column: 1 / 4; grid-row: 2;">
@@ -556,43 +556,11 @@
     </div>
   </div>
 
-  <!-- SLIDE 8: Noise -->
+  <!-- SLIDE 8: 1V/Oct -->
   <div class="slide" data-slide="8">
     <div class="content">
       <div class="g top fade-up" style="grid-column: 1 / -1; grid-row: 1;">
-        <p class="section-marker">Part 1 · Pitch</p>
-        <h2>Noise</h2>
-      </div>
-      <div class="g top fade-up d2" style="grid-column: 1 / 4; grid-row: 2;">
-        <p>Noise contains every frequency at once, so it has no pitch. Filter it to make rumble, hiss, wind and surf.</p>
-        <div class="wave-btns" id="noiseTypeBtns" style="margin: 12px 0 0 0;">
-          <button class="wave-btn active" data-ntype="white">White</button>
-          <button class="wave-btn" data-ntype="pink">Pink</button>
-          <button class="wave-btn" data-ntype="brown">Brown</button>
-        </div>
-      </div>
-      <div class="g top fade-up d3" style="grid-column: 1 / 4; grid-row: 3;">
-        <div style="display: flex; align-items: center; gap: 12px;">
-          <label style="font-family: 'Source Code Pro', monospace; font-size: 13px; color: var(--text-dim); min-width: 70px;">Filter</label>
-          <input type="range" id="noiseCutoff" min="0" max="1000" value="1000" style="flex: 1; accent-color: var(--accent-orange); height: 4px;">
-          <span class="val" id="noiseCutoffVal" style="min-width: 70px; font-family: 'Source Code Pro', monospace; font-size: 13px;">15.0 kHz</span>
-        </div>
-      </div>
-      <div class="g top fade-up d4" style="grid-column: 1 / 4; grid-row: 4;">
-        <button class="audio-btn" id="noiseAudioBtn">▶ Listen</button>
-        <p id="noiseDesc" class="desc-text" style="min-height: 36px; margin-top: 8px;">White noise has equal energy at every frequency.</p>
-      </div>
-      <div class="g fade-up d2" style="grid-column: 4 / -1; grid-row: 2 / -1;">
-        <canvas id="noiseCanvas" width="800" height="400" style="width: 100%; height: 100%;"></canvas>
-      </div>
-    </div>
-  </div>
-
-  <!-- SLIDE 9: 1V/Oct -->
-  <div class="slide" data-slide="9">
-    <div class="content">
-      <div class="g top fade-up" style="grid-column: 1 / -1; grid-row: 1;">
-        <p class="section-marker">Part 1 · Pitch</p>
+        <p class="section-marker">Pitch</p>
         <h2>1 Volt per Octave</h2>
       </div>
       <div class="g top fade-up d2" style="grid-column: 1 / 4; grid-row: 2;">
@@ -615,11 +583,11 @@
     </div>
   </div>
 
-  <!-- SLIDE 10: Controlling Pitch -->
-  <div class="slide" data-slide="10">
+  <!-- SLIDE 9: Controlling Pitch -->
+  <div class="slide" data-slide="9">
     <div class="content" style="grid-template-rows: auto auto 1fr 80px;">
       <div class="g top fade-up" style="grid-column: 1 / -1; grid-row: 1;">
-        <p class="section-marker">Part 1 · Pitch</p>
+        <p class="section-marker">Pitch</p>
         <h2>Controlling Pitch</h2>
       </div>
       <!-- Keyboard column -->
@@ -667,11 +635,43 @@
     </div>
   </div>
 
+  <!-- SLIDE 10: Noise -->
+  <div class="slide" data-slide="10">
+    <div class="content">
+      <div class="g top fade-up" style="grid-column: 1 / -1; grid-row: 1;">
+        <p class="section-marker">Pitch</p>
+        <h2>Noise</h2>
+      </div>
+      <div class="g top fade-up d2" style="grid-column: 1 / 4; grid-row: 2;">
+        <p>Noise contains every frequency at once, so it has no pitch. Filter it to make rumble, hiss, wind and surf.</p>
+        <div class="wave-btns" id="noiseTypeBtns" style="margin: 12px 0 0 0;">
+          <button class="wave-btn active" data-ntype="white">White</button>
+          <button class="wave-btn" data-ntype="pink">Pink</button>
+          <button class="wave-btn" data-ntype="brown">Brown</button>
+        </div>
+      </div>
+      <div class="g top fade-up d3" style="grid-column: 1 / 4; grid-row: 3;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <label style="font-family: 'Source Code Pro', monospace; font-size: 13px; color: var(--text-dim); min-width: 70px;">Filter</label>
+          <input type="range" id="noiseCutoff" min="0" max="1000" value="1000" style="flex: 1; accent-color: var(--accent-orange); height: 4px;">
+          <span class="val" id="noiseCutoffVal" style="min-width: 70px; font-family: 'Source Code Pro', monospace; font-size: 13px;">15.0 kHz</span>
+        </div>
+      </div>
+      <div class="g top fade-up d4" style="grid-column: 1 / 4; grid-row: 4;">
+        <button class="audio-btn" id="noiseAudioBtn">▶ Listen</button>
+        <p id="noiseDesc" class="desc-text" style="min-height: 36px; margin-top: 8px;">White noise has equal energy at every frequency.</p>
+      </div>
+      <div class="g fade-up d2" style="grid-column: 4 / -1; grid-row: 2 / -1;">
+        <canvas id="noiseCanvas" width="800" height="400" style="width: 100%; height: 100%;"></canvas>
+      </div>
+    </div>
+  </div>
+
   <!-- SLIDE 11: Clocks -->
   <div class="slide" data-slide="11">
     <div class="content">
       <div class="g top fade-up" style="grid-column: 1 / -1; grid-row: 1;">
-        <p class="section-marker">Part 1 · Rhythm</p>
+        <p class="section-marker">Rhythm</p>
         <h2>Clocks</h2>
       </div>
       <div class="g top fade-up d2" style="grid-column: 1 / 4; grid-row: 2 / 4; justify-content: space-between;">
@@ -707,7 +707,7 @@
   <div class="slide" data-slide="12">
     <div class="content">
       <div class="g top fade-up" style="grid-column: 1 / -1; grid-row: 1;">
-        <p class="section-marker">Part 1 · Rhythm</p>
+        <p class="section-marker">Rhythm</p>
         <h2>Gates &amp; Triggers</h2>
       </div>
       <div class="g top fade-up d2" style="grid-column: 1 / 4; grid-row: 2 / 4; display: flex; flex-direction: column; justify-content: space-between;">
@@ -739,7 +739,7 @@
   <div class="slide" data-slide="13">
     <div class="content">
       <div class="g top fade-up" style="grid-column: 1 / -1; grid-row: 1;">
-        <p class="section-marker">Part 1 · Rhythm</p>
+        <p class="section-marker">Rhythm</p>
         <h2>Envelopes</h2>
       </div>
       <div class="g top fade-up d2" style="grid-column: 1 / 4; grid-row: 2 / -1; display: flex; flex-direction: column; justify-content: space-between;">
@@ -790,7 +790,7 @@
   <div class="slide" data-slide="14">
     <div class="content">
       <div class="g top fade-up" style="grid-column: 1 / -1; grid-row: 1;">
-        <p class="section-marker">Part 1 · Dynamics</p>
+        <p class="section-marker">Dynamics</p>
         <h2>The VCA</h2>
       </div>
       <div class="g top fade-up d2" style="grid-column: 1 / 4; grid-row: 2;">
@@ -825,7 +825,7 @@
   <div class="slide" data-slide="15">
     <div class="content">
       <div class="g top fade-up" style="grid-column: 1 / -1; grid-row: 1;">
-        <p class="section-marker">Part 1 · Modulation</p>
+        <p class="section-marker">Modulation</p>
         <h2>The LFO</h2>
       </div>
       <div class="g top fade-up d2" style="grid-column: 1 / 4; grid-row: 2;">
@@ -869,7 +869,7 @@
   <div class="slide" data-slide="16">
     <div class="content">
       <div class="g top fade-up" style="grid-column: 1 / -1; grid-row: 1;">
-        <p class="section-marker">Part 1 · Modulation</p>
+        <p class="section-marker">Modulation</p>
         <h2>Envelope as Modulation</h2>
       </div>
       <div class="g top fade-up d2" style="grid-column: 1 / 4; grid-row: 2; display: flex; flex-direction: column;">
@@ -910,7 +910,7 @@
   <div class="slide" data-slide="17">
     <div class="content">
       <div class="g top fade-up" style="grid-column: 1 / -1; grid-row: 1;">
-        <p class="section-marker">Part 2 · Signal Path</p>
+        <p class="section-marker">Signal Path</p>
         <h2>Building the Classic Voice</h2>
       </div>
       <div class="g top fade-up d1" style="grid-column: 1 / 4; grid-row: 2;">
@@ -932,7 +932,7 @@
   <div class="slide" data-slide="18">
     <div class="content">
       <div class="g top fade-up" style="grid-column: 1 / -1; grid-row: 1;">
-        <p class="section-marker">Part 2 · Build</p>
+        <p class="section-marker">Build</p>
         <h2>Build the Voice</h2>
       </div>
       <div class="g top fade-up d2" style="grid-column: 1 / 4; grid-row: 2 / -1; display: flex; flex-direction: column; justify-content: space-between;">
@@ -3130,7 +3130,7 @@ document.getElementById('pitchAudioBtn').addEventListener('click', function() {
 });
 
 // =============================================
-// SLIDE 8: NOISE
+// SLIDE 10: NOISE
 // =============================================
 let noiseAudioNodes = null;
 let noiseType = 'white';
@@ -3309,7 +3309,7 @@ document.getElementById('noiseAudioBtn').addEventListener('click', function() {
 });
 
 // =============================================
-// SLIDE 9: 1V/OCT
+// SLIDE 8: 1V/OCT
 // =============================================
 function midiToNote(m) { return NOTE_NAMES[((m % 12) + 12) % 12] + Math.floor(m / 12 - 1); }
 function midiToFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
@@ -3422,7 +3422,7 @@ function drawVPerOct() {
 document.getElementById('voctBase').addEventListener('input', drawVPerOct);
 
 // =============================================
-// SLIDE 10: CONTROLLING PITCH (interactive)
+// SLIDE 9: CONTROLLING PITCH (interactive)
 // =============================================
 // Grid row indices, 0 = top/high, 7 = bottom/low. The rows are a C major
 // octave, so a pattern is just a list of degrees.
@@ -6508,9 +6508,9 @@ function drawCurrentSlide() {
       case 5: drawOvertones(); break;
       case 6: drawFilter(); break;
       case 7: drawPitchWave(); break;
-      case 8: drawNoise(); break;
-      case 9: drawVPerOct(); break;
-      case 10: drawPitchSources(); break;
+      case 8: drawVPerOct(); break;
+      case 9: drawPitchSources(); break;
+      case 10: drawNoise(); break;
       case 11: drawClocks(); break;
       case 12: drawGateTrigger(); break;
       case 13: drawEnvelopeShape(); break;

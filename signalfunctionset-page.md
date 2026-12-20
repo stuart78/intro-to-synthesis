@@ -25,7 +25,7 @@ The workshop sorts the parts of a synthesizer by three questions about a sound: 
 
 The timbre section covers the oscillator and the filter. It goes through the four basic waveforms, shows how adding overtones to a sine wave builds up a sawtooth, and then introduces the filter's cutoff, resonance and slope. Subtractive synthesis starts from a waveform that contains many harmonics and uses a filter to remove some of them, so the patches in the workshop start bright and get darker as the filter closes.
 
-The pitch section covers frequency and the octave, noise, and the 1V/oct standard used on modular hardware, then compares three ways to drive pitch: a keyboard, a sequencer and a sample and hold. The last section, on rhythm and dynamics, covers gates and triggers, ADSR envelopes, the VCA and the LFO. An LFO sent to pitch produces vibrato, sent to the filter cutoff it produces a wah effect, and sent to amplitude it produces tremolo.
+The pitch section covers frequency and the octave and the 1V/oct standard used on modular hardware, then compares three ways to drive pitch: a keyboard, a sequencer and a sample and hold. It finishes with noise, which has no pitch because it contains every frequency at once. The last section, on rhythm and dynamics, covers clocks, gates and triggers, ADSR envelopes, the VCA and the LFO. An LFO sent to pitch produces vibrato, sent to the filter cutoff it produces a wah effect, and sent to amplitude it produces tremolo.
 
 ## Building the voice
 

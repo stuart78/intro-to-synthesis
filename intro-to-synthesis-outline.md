@@ -28,24 +28,24 @@ Slides are 1-indexed here and in the on-screen navigator, and 0-indexed in the H
 | Slide | Code | Section marker | Title | Interactive |
 |-------|------|----------------|-------|-------------|
 | 1 | 0 | none | Intro to Synthesis | Playable mini synth, two oscillators into a filter, live scope |
-| 2 | 1 | Part 1 · Overview | Three Questions | none |
-| 3 | 2 | Part 1 · Foundations | Voltage Basics | Canvas: amplitude / time / shape |
-| 4 | 3 | Part 1 · Key Insight | CV = Audio | Canvas: audio rate and control rate |
-| 5 | 4 | Part 1 · Timbre | Four Waveforms | Waveform selector + audio |
-| 6 | 5 | Part 1 · Timbre · Pitch | Fundamentals & Overtones | Overtone + rolloff sliders, fundamental picker, odd filter, invert, hover readout + audio |
-| 7 | 6 | Part 1 · Timbre | The Filter | Cutoff, resonance, type, slope + audio |
-| 8 | 7 | Part 1 · Pitch | Pitch & Frequency | Piano keyboard, frequency slider, waveform picker + audio |
-| 9 | 8 | Part 1 · Pitch | Noise | White/pink/brown + filter + audio |
-| 10 | 9 | Part 1 · Pitch | 1 Volt per Octave | Canvas: voltage-to-note ladder, base note slider |
-| 11 | 10 | Part 1 · Pitch | Controlling Pitch | Keyboard, sequencer, S&H with quantize, on a shared clock + audio |
-| 12 | 11 | Part 1 · Rhythm | Clocks | Tempo slider, ×1/÷2/÷3/÷4 output buttons + audio |
-| 13 | 12 | Part 1 · Rhythm | Gates & Triggers | Hold-gate and trigger buttons + audio |
-| 14 | 13 | Part 1 · Rhythm | Envelopes | ADSR sliders, A/D mode, loop + audio |
-| 15 | 14 | Part 1 · Dynamics | The VCA | Level slider, manual/envelope mode + audio |
-| 16 | 15 | Part 1 · Modulation | The LFO | Rate, depth, shape, target + audio |
-| 17 | 16 | Part 1 · Modulation | Envelope as Modulation | Attack/decay, target picker + audio |
-| 18 | 17 | Part 2 · Signal Path | Building the Classic Voice | Minimoog photo |
-| 19 | 18 | Part 2 · Build | Build the Voice | Seven-step builder, canvas + audio |
+| 2 | 1 | Overview | Three Questions | none |
+| 3 | 2 | Foundations | Voltage Basics | Canvas: amplitude / time / shape |
+| 4 | 3 | Key Insight | CV = Audio | Canvas: audio rate and control rate |
+| 5 | 4 | Timbre | Four Waveforms | Waveform selector + audio |
+| 6 | 5 | Timbre · Pitch | Fundamentals & Overtones | Overtone + rolloff sliders, fundamental picker, odd filter, invert, hover readout + audio |
+| 7 | 6 | Timbre | The Filter | Cutoff, resonance, type, slope + audio |
+| 8 | 7 | Pitch | Pitch & Frequency | Piano keyboard, frequency slider, waveform picker + audio |
+| 9 | 8 | Pitch | 1 Volt per Octave | Canvas: voltage-to-note ladder, base note slider |
+| 10 | 9 | Pitch | Controlling Pitch | Keyboard, sequencer, S&H with quantize, on a shared clock + audio |
+| 11 | 10 | Pitch | Noise | White/pink/brown + filter + audio |
+| 12 | 11 | Rhythm | Clocks | Tempo slider, ×1/÷2/÷3/÷4 output buttons + audio |
+| 13 | 12 | Rhythm | Gates & Triggers | Hold-gate and trigger buttons + audio |
+| 14 | 13 | Rhythm | Envelopes | ADSR sliders, A/D mode, loop + audio |
+| 15 | 14 | Dynamics | The VCA | Level slider, manual/envelope mode + audio |
+| 16 | 15 | Modulation | The LFO | Rate, depth, shape, target + audio |
+| 17 | 16 | Modulation | Envelope as Modulation | Attack/decay, target picker + audio |
+| 18 | 17 | Signal Path | Building the Classic Voice | Minimoog photo |
+| 19 | 18 | Build | Build the Voice | Seven-step builder, canvas + audio |
 | 20 | 19 | After Today | Next Steps | none |
 
 The slides describe blocks such as "oscillator" and "filter" rather than particular modules, so you can present them with hardware or with any other synthesizer. Instructions for specific modules are in this outline's hands-on sections, the talk track and the patch files.
@@ -159,17 +159,7 @@ The slide has a two-octave piano keyboard (C3 to C5) and a logarithmic frequency
 
 The canvas draws the selected waveform at the chosen frequency with a bracket marking one period. Doubling the frequency halves the period.
 
-## Slide 9: Noise
-
-Noise contains all frequencies at once in random proportion, so it has no pitch.
-
-- **White** noise has a flat spectrum.
-- **Pink** noise falls about 3 dB per octave.
-- **Brown** noise falls about 6 dB per octave.
-
-A cutoff slider filters the result, with the waveform at the top and the spectrum and cutoff marker below. Filtered noise makes hi-hats, snares, wind and surf.
-
-## Slide 10: 1 Volt per Octave
+## Slide 9: 1 Volt per Octave
 
 This slide shows how voltage sets pitch. Each added volt doubles the frequency, which is one octave up. The oscillator's tune knob sets the note at 0V, and each semitone is 1/12 V, or about 0.083 V.
 
@@ -177,7 +167,7 @@ The canvas shows voltages next to note names, and the base note slider shifts th
 
 1V/oct is the most common standard in modular synthesizers. Buchla instruments use 1.2V per octave, and some vintage synthesizers use volts per hertz.
 
-## Slide 11: Controlling Pitch
+## Slide 10: Controlling Pitch
 
 The slide has three pitch sources side by side. The sequencer and the sample & hold run from one shared clock.
 
@@ -188,6 +178,16 @@ The slide has three pitch sources side by side. The sequencer and the sample & h
 The lines behind the staircase are the twelve semitones from C4 to C5. The C major notes are solid and labelled, and the other five are faint. With Quantize on, each sample also shows a hollow marker at the original voltage, joined by a dashed line to the note it was moved to.
 
 Run the sample & hold without quantizing first, then turn Quantize on while it plays. Exercise 2 repeats this with a quantizer module.
+
+## Slide 11: Noise
+
+Noise contains all frequencies at once in random proportion, so it has no pitch.
+
+- **White** noise has a flat spectrum.
+- **Pink** noise falls about 3 dB per octave.
+- **Brown** noise falls about 6 dB per octave.
+
+A cutoff slider filters the result, with the waveform at the top and the spectrum and cutoff marker below. Filtered noise makes hi-hats, snares, wind and surf.
 
 ## Slide 12: Clocks
 
@@ -317,7 +317,7 @@ This rack adds a row of control modules: MIDI to CV, SEQ-3, Random, a second LFO
 - **SEQ-3** is an eight-step sequencer with three CV rows, a gate per step, and its own clock. Patch row one to V/OCT and the trigger output to the ADSR. Program a bass line, then turn off some gates to make rests.
 - **One clock for the patch.** Patch the second LFO's square output to the SEQ-3 Clock input. SEQ-3 moves one step per LFO cycle and its own clock stops. At 2 Hz it runs at 120 steps per minute. Then patch the SEQ-3 Clock output to the Process Gate input, so the sample & hold follows the same clock.
 - **A divided clock.** SEQ-3's output for step 1 goes high once per eight steps, so it works as a ÷8 output.
-- **Random into Process.** Patch Random to the Process voltage input. The sample & hold output gives a new random voltage on each clock pulse, as on slide 11.
+- **Random into Process.** Patch Random to the Process voltage input. The sample & hold output gives a new random voltage on each clock pulse, as on slide 10.
 - **Quantizer.** Play the random voltages without it first, then add it between Process and V/OCT to move them to a scale.
 
 ## Exercise 3: Modulation & Variation (20 min)

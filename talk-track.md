@@ -163,22 +163,7 @@ Every octave doubles the frequency, so the distance in hertz between octaves gro
 
 ---
 
-## Slide 9: Noise
-**~2 min**
-
-Noise contains every frequency at once, at random, so it has no pitch.
-
-*(Play white noise.)* White noise has equal energy at every frequency. It sounds like hiss, as on a radio between stations.
-
-*(Switch to pink.)* Pink noise has less energy at high frequencies and sounds more like steady rain.
-
-*(Switch to brown.)* Brown noise falls off faster still and sounds like a low rumble.
-
-*(Sweep the filter cutoff.)* Filtering noise makes many sounds. A low cutoff gives rumble and wind, and a high cutoff gives hiss and spray. Hi-hats, snares and surf can all be made this way.
-
----
-
-## Slide 10: 1 Volt per Octave
+## Slide 9: 1 Volt per Octave
 **~2 min**
 
 Modules also need a rule for turning voltage into pitch.
@@ -191,7 +176,7 @@ A keyboard, a sequencer and a random voltage source from three different makers 
 
 ---
 
-## Slide 11: Controlling Pitch
+## Slide 10: Controlling Pitch
 **~3 min**
 
 Here are three ways to produce a pitch voltage.
@@ -206,7 +191,22 @@ Here are three ways to produce a pitch voltage.
 
 *(Point at the grid.)* The lines are the twelve semitones in the octave, and the labelled ones are C major. Each circle shows the voltage that was sampled, and the dashed line shows how far the quantizer moved it.
 
-Both the sequencer and the sample & hold moved on a clock pulse, which the next slide covers.
+Both the sequencer and the sample & hold moved on a clock pulse. The Clocks slide, after Noise, covers those pulses.
+
+---
+
+## Slide 11: Noise
+**~2 min**
+
+Noise contains every frequency at once, at random, so it has no pitch.
+
+*(Play white noise.)* White noise has equal energy at every frequency. It sounds like hiss, as on a radio between stations.
+
+*(Switch to pink.)* Pink noise has less energy at high frequencies and sounds more like steady rain.
+
+*(Switch to brown.)* Brown noise falls off faster still and sounds like a low rumble.
+
+*(Sweep the filter cutoff.)* Filtering noise makes many sounds. A low cutoff gives rumble and wind, and a high cutoff gives hiss and spray. Hi-hats, snares and surf can all be made this way.
 
 ---
 

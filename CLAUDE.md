@@ -56,9 +56,9 @@ Note this also means **the in-app Browser pane cannot test deep linking**: it se
 | 6 | 5 | Fundamentals & Overtones |
 | 7 | 6 | The Filter |
 | 8 | 7 | Pitch & Frequency |
-| 9 | 8 | Noise |
-| 10 | 9 | 1 Volt per Octave |
-| 11 | 10 | Controlling Pitch |
+| 9 | 8 | 1 Volt per Octave |
+| 10 | 9 | Controlling Pitch |
+| 11 | 10 | Noise |
 | 12 | 11 | Clocks |
 | 13 | 12 | Gates & Triggers |
 | 14 | 13 | Envelopes |
@@ -128,7 +128,7 @@ All text sizes are standardized. Do NOT add inline `font-size` overrides - use t
 | Description | 15px | `.desc-text` | Helper text below controls, secondary descriptions |
 | UI controls | 13px | `.wave-btn`, `.audio-btn`, `.slider-row label/val` | Buttons, slider labels, value readouts |
 | Micro-label | 11px | `.micro-label` | Uppercase faint section labels ("Time Domain", "Target:", etc.) |
-| Section marker | 13px | `.section-marker` | "Part 1 · Timbre" etc. |
+| Section marker | 13px | `.section-marker` | "Timbre", "Pitch", "Rhythm" etc. Topic only, no "Part N" prefix |
 
 ### Fonts
 - **EB Garamond** (serif): all body/heading text
